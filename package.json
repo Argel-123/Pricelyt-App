@@ -1,0 +1,33 @@
+{
+  "name": "org.apache.cordova.hellocordova",
+  "displayName": "Hello Cordova",
+  "version": "1.0.0",
+  "description": "A sample Apache Cordova application that responds to the deviceready event.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ecosystem:cordova"
+  ],
+  "author": "Apache Cordova Team",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "cordova-android": "^15.1.0",
+    "cordova-browser": "^7.0.0",
+    "cordova-plugin-googleplus": "^8.5.2"
+  },
+  "cordova": {
+    "platforms": [
+      "browser",
+      "android"
+    ],
+    "plugins": {
+      "cordova-plugin-googleplus": {
+        "WEB_APPLICATION_CLIENT_ID": "614116624115-72nr8ga7qbq34o5gtdqag37hj0qt0vnc.apps.googleusercontent.com",
+        "REVERSED_CLIENT_ID": "614116624115-uo2uq8nvph01gc6p553r86g2ffm57lfn.apps.googleusercontent.com",
+        "PLAY_SERVICES_VERSION": "15.0.1"
+      }
+    }
+  }
+}

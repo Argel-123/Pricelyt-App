@@ -1,0 +1,234 @@
+/* ==========================================================
+   Dashboard page
+   ========================================================== */
+
+/* ---------- Revenue overview ---------- */
+
+.overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: clamp(16px, 3vw, 24px);
+    border-radius: var(--radius);
+    background: var(--black);
+}
+
+.overview-label {
+    font-size: clamp(12px, 2.8vw, 14px);
+    color: var(--Silvergray);
+}
+
+.overview-value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: clamp(1.4rem, 5vw, 2.4rem);
+    font-weight: 700;
+}
+
+.change {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: clamp(11px, 2.8vw, 14px);
+    font-weight: 700;
+    color: #4ade80;
+}
+
+.change .icon {
+    width: 14px;
+    height: 14px;
+}
+
+.overview-icon .icon {
+    width: clamp(36px, 10vw, 56px);
+    height: clamp(36px, 10vw, 56px);
+    color: var(--purewhite);
+}
+
+/* ---------- Stat cards ---------- */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.stat {
+    min-height: clamp(110px, 22vw, 160px);
+    padding: 12px 8px;
+    border-radius: var(--radius);
+    background: var(--charcoalgray);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    font-size: clamp(11px, 3vw, 16px);
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+}
+
+.stat.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stat:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.stat:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+.stat .icon {
+    width: clamp(22px, 6vw, 40px);
+    height: clamp(22px, 6vw, 40px);
+}
+
+.stat-value {
+    font-size: clamp(13px, 3.8vw, 20px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Revenue chart ---------- */
+
+.chart-card {
+    --chart-h: clamp(160px, 35vw, 260px);
+    padding: clamp(14px, 3vw, 20px);
+    border-radius: var(--radius);
+    background: var(--darkcharcoal);
+    border: 1px solid var(--charcoalgray);
+}
+
+.chart-title {
+    margin-bottom: 12px;
+    font-size: clamp(14px, 3.6vw, 18px);
+    font-weight: 600;
+}
+
+.chart {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.y-axis {
+    position: relative;
+    flex: 0 0 32px;
+    height: var(--chart-h);
+    font-size: 11px;
+    color: var(--Silvergray);
+}
+
+.y-axis span {
+    position: absolute;
+    right: 0;
+    transform: translateY(-50%);
+    line-height: 1;
+}
+
+.y-axis span:nth-child(1) { top: 0; }
+.y-axis span:nth-child(2) { top: 33.33%; }
+.y-axis span:nth-child(3) { top: 66.67%; }
+.y-axis span:nth-child(4) { top: 100%; }
+
+.chart-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.plot {
+    position: relative;
+    height: var(--chart-h);
+}
+
+.plot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.plot line {
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+#chart-line {
+    fill: none;
+    stroke: var(--lightSilver);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Dots are HTML so they stay round when the SVG line stretches */
+.dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--lightSilver);
+    border: 2px solid var(--darkcharcoal);
+    transform: translate(-50%, -50%);
+}
+
+.dot.active {
+    width: 12px;
+    height: 12px;
+    background: var(--purewhite);
+}
+
+.tooltip {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 14px));
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--charcoalgray);
+    color: var(--purewhite);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.tooltip::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 8px;
+    height: 8px;
+    background: inherit;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+/* Four equal columns, each centered on its data point */
+.x-axis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 10px;
+    text-align: center;
+    font-size: clamp(10px, 2.8vw, 11px);
+    color: var(--Silvergray);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stat {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

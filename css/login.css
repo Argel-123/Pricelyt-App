@@ -1,0 +1,522 @@
+* {
+padding: 0;
+margin: 0;
+box-sizing: border-box;
+font-family: 'Montserrat', sans-serif;
+}
+:root{
+    /* Neutral Colors */
+    --Darktext: #29213A;
+    --Soft-Background:#F8F7FC;
+    --White-background: #fff;
+
+  /* Neutral Colors */
+    --Darktext: #29213A;
+    --Soft-Background:#F8F7FC;
+    --White-background: #fff;
+
+    /* primary brand colors */
+    --purewhite:#FFFFFF;
+    --lightSilver:#D9DDE6;
+    --Silvergray:#A7AFB9;
+    --charcoalgray:#4B545F;
+    --darkcharcoal:#1E2329;
+    --black:#000000;
+}
+html{
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+}
+
+body{
+height: 100vh;
+}
+
+
+.container{
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: center;
+    align-items: center;
+    background: var(--darkcharcoal);
+    /* background:linear-gradient(#0000005f,#0000005f), url('../img/Background.png') no-repeat center center/cover; */
+    /* padding: 10px; */
+    gap: 10px;
+    opacity: 1;
+    transition: ease-out 1s;
+}
+
+.container.active{
+    opacity: 0;
+    background: var(--black);
+}
+
+.sidecontainer{
+    width: 60%;
+    height: 100vh;
+    display: flex;
+    /* background: red; */
+    flex-direction: column;
+    /* align-items: center; */
+    /* justify-content: center; */
+    padding: 10px;
+     background:linear-gradient(#0000005f,#0000005f), url('../img/Background.png') no-repeat center center/cover;
+}
+.Title{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    /* background: red; */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    /* color: var(--Silvergray); */
+    /* background: red; */
+}
+.welcome{
+    margin-top: 20px;
+    font-size: 25px;
+}
+.logotitle{
+    width: 60%;
+    height: 100px;
+    /* background: darkgoldenrod; */
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    /* gap: 5px; */
+    padding-left: 60px;
+    font-size: 3rem;
+    font-weight: 700;
+}
+.LogoImg{
+    width: 100px;
+    height: 100px;
+    /* background: red; */
+    overflow: hidden;
+}
+.LogoImg img{
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+
+
+.rightside{
+    width: 50%;
+    height: auto;
+    /* background:red; */
+    backdrop-filter: blur(7px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+form{
+    width: 50%;
+    height: auto;
+    /* background: red; */
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    gap: 20px;
+}
+.formtitle{
+    font-size: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.formtitle p{
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+.title{
+    width: 100%;
+    height: 60px;
+    /* background: red; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.title button{
+    width: 100%;
+    height: 45px;
+    border-radius: 6px;
+    border: 1px solid var(--lightSilver);
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: ease-in-out 0.3s;
+
+}
+.title button:active{
+    transform: scale(0.95);
+      border: 1px solid var(--charcoalgray);
+    color: var(--charcoalgray);
+}
+.title button:hover{
+    /* transform: scale(0.95); */
+    border: 1px solid var(--charcoalgray);
+    color: var(--charcoalgray);
+}
+button .log{
+    /* position: fixed; */
+    width: 20px;
+    height: 20px;
+    /* background: red; */
+    overflow: hidden;
+    /* cursor: pointer; */
+    /* pointer-events: none; */
+}
+button .log img{
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+.lines{
+    width: 100%;
+    height: 40px;
+    /* background: red; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.line{
+    width: 110px;
+    height: 2px;
+    background: var(--purewhite);
+}
+.linetext{
+    font-size: 10px;
+    letter-spacing: 0.7px;
+}
+.inputs{
+    width: 100%;
+    height: auto;
+    /* background: red; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+.input-box{
+    width: 100%;
+    height: 60px;
+    /* background: dodgerblue; */
+    position: relative;
+}
+.input-box input{
+    width: 100%;
+    height: 40px;
+    position: relative;
+    border: 1px solid var(--purewhite);
+    border-radius: 5px;
+    padding: 20px;
+    font-size: 12px;
+    background: var(--darkcharcoal);
+    color: var(--purewhite);
+    letter-spacing: 1px;
+    outline: none;
+    transition: ease-in-out 0.2s;
+}
+.input-box p{
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    width: 15%;
+    height: 15px;
+    text-align: center;
+    background: var(--darkcharcoal);
+    z-index: 1;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: ease-in-out 0.2s;
+}
+p.pass{
+    width: 25%;
+}
+p.comp{
+    width: 40%;
+}
+input::placeholder{
+    color: var(--purewhite);
+}
+.input-box:focus-within p{
+    /* color: var(--charcoalgray); */
+    color: var(--charcoalgray);
+    /* border:1px solid var(--charcoalgray); */
+}
+.input-box input:focus{
+    
+    border:1px solid var(--charcoalgray);
+}
+input:focus::placeholder{
+    color: var(--charcoalgray);
+}
+.icons{
+    position: absolute;
+    top: 23px;
+    right: 10px;
+    transform: translateY(-50%);
+    display: flex;
+    cursor: pointer;
+}
+.icons .hidden {
+    display: none;
+}
+.icons svg{
+    color: var(--charcoalgray);
+}
+.forgot{
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+.forgot a{
+    color: var(--purewhite);
+    text-decoration: none;
+    transition: ease-in-out 0.2s;
+}
+.forgot a:hover{
+    color: var(--charcoalgray);
+}
+.button{
+    width: 100%;
+    height: 60px;
+    /* background: red; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.button button{
+    width: 100%;
+    height: 45px;
+    border-radius: 6px;
+    border: none;
+    background: var(--lightSilver);
+    color: var(--darkcharcoal);
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    transition: ease-in-out 0.3s;
+    cursor: pointer;
+}
+.button button:active{
+    background: var(--charcoalgray);
+    color: var(--purewhite);
+    transform: scale(0.95);
+}
+.register{
+    font-size: 12px;
+    /* letter-spacing: 1px; */
+}
+.register a{
+    color: var(--purewhite);
+    text-decoration: none;
+    transition: ease-in-out 0.3s;
+}
+.register a:hover{
+    color: var(--charcoalgray);
+}
+.register a:active{
+    color: var(--charcoalgray);
+}
+
+
+@media (width: 360px)and (max-width:360px){
+    .container{
+        flex-direction: column;
+    }
+    .sidecontainer{
+        width: 100%;
+        height: 30vh;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+    }
+    .Title{
+    width: 100%;
+    height: 20vh;
+    font-size: 8px;
+    }
+    .logotitle{
+        width: 100%;
+        font-size: 25px;
+         padding-left: 40px;
+         /* gap: ; */
+         height: 30px;
+    }
+    .LogoImg{
+        width: 35px;
+        height: 35px;
+    }
+    .rightside{
+        width: 100%;
+        height: 100dvh;
+        min-height: 10dvh;
+        padding: 10px 20px;
+         backdrop-filter: blur(0px);
+        display: flex;
+        /* align-items: flex-start; */
+        /* justify-content: center; */
+    }
+    form{
+        width: 100%;
+        /* max-width: 100%; */
+        min-height: 60dvh;
+        padding: 16px 12px;
+        /* background:dodgerblue; */
+        /* display: flex;
+        flex-direction: column; */
+        gap: 7px;
+    }
+    .formtitle p{
+        font-size: 10px;
+        letter-spacing: 0.6px;
+    }
+    .inputs{
+       height: auto;
+        /* background: red;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center; */
+    }
+    .input-box{
+        /* background: red; */
+        height: 50px;
+    }
+    .lines{
+        width: 100%;
+        height: 30px;
+        /* background: red; */
+    }
+    .line{
+       width: 90px;
+    }
+    .linetext{
+        font-size: 8px;
+    }
+    .forgot{
+        font-size: 14px;
+    }
+}
+@media (width: 412px)and (max-width:412px){
+    .container{
+        flex-direction: column;
+    }
+    .sidecontainer{
+        width: 100%;
+        height: 30vh;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+    }
+    .Title{
+    width: 100%;
+    height: 20vh;
+    font-size: 10px;
+    gap: 10px;
+    }
+    .logotitle{
+        width: 100%;
+        font-size: 35px;
+         padding-left: 40px;
+         /* gap: ; */
+         height: 30px;
+
+    }
+    .LogoImg{
+        width: 45px;
+        height: 45px;
+    }
+    .rightside{
+        width: 100%;
+        height: 100dvh;
+        min-height: 10dvh;
+        padding: 10px 20px;
+         backdrop-filter: blur(0px);
+        display: flex;
+        align-items: center;
+        /* justify-content: center; */
+    }
+
+    form{
+        width: 100%;
+        /* height: 60dvh; */
+        min-height: 60dvh;
+        padding: 16px 12px;
+        /* background: dodgerblue; */
+        /* display: flex;
+        flex-direction: column;
+        justify-content: center; */
+        /* align-items: center; */
+    }
+    .formtitle p{
+        font-size: 10px;
+        letter-spacing: 0.6px;
+    }
+    .input-box{
+        height: 70px;
+    }
+    .input-box input{
+        height: 50px;
+        min-height: 50px;
+    }
+    /* .line{
+        width: 20%;
+        padding: 10px;
+        height: 2px;
+    } */
+     .lines{
+        width: 100%;
+        height: 30px;
+        /* background: red; */
+    }
+     .line{
+       width: 120px;
+    }
+    .linetext{
+        font-size: 8px;
+    }
+    .icons{
+    /* position: absolute; */
+    top: 26px;
+    right: 15px;
+    transform: translateY(-50%);
+    /* cursor: pointer; */
+}
+
+}
+
+
+@media (max-width:480px){
+    html,body{
+        height: auto;
+    }
+    .container{
+        position: relative;
+        height: auto;
+        min-height: 100vh;
+        justify-content: flex-start;
+    }
+    .rightside{
+        height: auto;
+    }
+}

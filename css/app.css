@@ -1,0 +1,341 @@
+/* ==========================================================
+   Pricelyt shared styles
+   Loaded by every app page. Page-specific styles live in their
+   own file (dashboard.css, profile.css, ...).
+
+   Breakpoints
+   - Phones:           below 768px    -> bottom navigation, no sidebar
+   - Tablets:          768px-1023px   -> icon-only sidebar
+   - Desktop:          1024px and up  -> full sidebar with labels
+   ========================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+:root {
+    --purewhite: #FFFFFF;
+    --lightSilver: #D9DDE6;
+    --Silvergray: #A7AFB9;
+    --charcoalgray: #4B545F;
+    --darkcharcoal: #1E2329;
+    --black: #000000;
+    --focus: #c084fc;
+
+    --radius: 12px;
+    --gap: clamp(8px, 2vw, 20px);
+    --sidebar-w: clamp(220px, 22vw, 260px);
+    --bottom-nav-h: 68px;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--darkcharcoal);
+    color: var(--purewhite);
+    -webkit-tap-highlight-color: transparent;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* Holds the icon shapes that <use> points to. Takes no space on the page. */
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* Icons inherit their stroke from here, so <use> shapes inherit it too */
+.icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Layout shell ---------- */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: clamp(12px, 2.5vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 2vw, 20px);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    padding: 16px 12px;
+    background: var(--charcoalgray);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow-y: auto;
+}
+
+.brand {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--lightSilver);
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    font-weight: 700;
+}
+
+.brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: var(--purewhite);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    transition: background 0.2s ease-in-out;
+}
+
+.nav-link:hover,
+.nav-link:active,
+.nav-link[aria-current="page"] {
+    background: var(--darkcharcoal);
+}
+
+.divider {
+    height: 2px;
+    background: var(--purewhite);
+}
+
+.logout {
+    margin-top: auto;
+    justify-content: center;
+    background: var(--darkcharcoal);
+}
+
+.logout:hover,
+.logout:active {
+    background: var(--black);
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar-brand {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    color: var(--lightSilver);
+    font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+    font-weight: 700;
+}
+
+.topbar-brand img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.topbar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--charcoalgray);
+    color: var(--purewhite);
+    cursor: pointer;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--charcoalgray);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Bottom navigation (hidden on tablets and desktop) ---------- */
+
+.bottom-nav {
+    display: none;
+}
+
+/* ---------- Tablet: icon-only sidebar ---------- */
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+    .sidebar {
+        width: 84px;
+        padding: 16px 10px;
+    }
+
+    .brand-text,
+    .nav-link span {
+        display: none;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 12px;
+    }
+}
+
+/* ---------- Phones: bottom navigation ---------- */
+
+@media (max-width: 767.98px) {
+    .sidebar {
+        display: none;
+    }
+
+    .topbar-brand {
+        display: flex;
+    }
+
+    .main {
+        padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 24px);
+    }
+
+    /* Pinned to the bottom edge, full width */
+    .bottom-nav {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        z-index: 10;
+        background: var(--charcoalgray);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Six equal columns, so every item gets the same width */
+    .bottom-nav .nav-list {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0;
+        height: var(--bottom-nav-h);
+        padding: 6px 4px;
+    }
+
+    .bottom-nav .nav-list > li {
+        display: flex;
+        min-width: 0;
+    }
+
+    .bottom-nav .nav-link {
+        width: 100%;
+        min-width: 0;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 2px;
+        border-radius: 10px;
+        letter-spacing: 0;
+        text-align: center;
+    }
+
+    .bottom-nav .nav-link span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: clamp(8px, 2.3vw, 10px);
+    }
+
+    .bottom-nav .icon {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .nav-link {
+        transition: none;
+    }
+}

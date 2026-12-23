@@ -1,0 +1,471 @@
+/* ==========================================================
+   Shared styles for the Calculator, Discount, Products and
+   Sales pages. Load after app.css.
+   ========================================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Page layout ---------- */
+
+.page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.page-heading {
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    font-weight: 700;
+    color: var(--lightSilver);
+}
+
+.section-title {
+    font-size: clamp(15px, 3.6vw, 17px);
+    font-weight: 600;
+    color: var(--lightSilver);
+}
+
+.note,
+.empty-hint {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--Silvergray);
+}
+
+.empty-hint {
+    text-align: center;
+}
+
+.empty-hint a {
+    color: var(--purewhite);
+}
+
+/* Inputs and results side by side on desktop, stacked elsewhere */
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(12px, 2vw, 20px);
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+.panel {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(16px, 3vw, 22px);
+    border-radius: var(--radius);
+    background: var(--charcoalgray);
+}
+
+/* ---------- Forms ---------- */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 13px;
+    color: var(--lightSilver);
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input {
+    width: 100%;
+    height: 46px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--Silvergray);
+    background: var(--darkcharcoal);
+    color: var(--purewhite);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease-in-out;
+}
+
+.input:focus {
+    border-color: var(--lightSilver);
+}
+
+.input::placeholder {
+    color: var(--Silvergray);
+}
+
+/* Money fields use .has-prefix, percent fields use .has-suffix */
+.input.has-prefix {
+    padding-left: 28px;
+}
+
+.input.has-suffix {
+    padding-right: 28px;
+}
+
+.prefix,
+.suffix {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--Silvergray);
+    pointer-events: none;
+}
+
+.prefix {
+    left: 12px;
+}
+
+.suffix {
+    right: 12px;
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stepper .input {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.step-btn {
+    flex: 0 0 46px;
+    height: 46px;
+    border: none;
+    border-radius: 8px;
+    background: var(--darkcharcoal);
+    color: var(--purewhite);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.step-btn:active {
+    background: var(--black);
+    transform: scale(0.96);
+}
+
+.form-error {
+    font-size: 13px;
+    color: #fca5a5;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: transform 0.2s ease-in-out, background 0.2s ease-in-out;
+}
+
+.btn-primary {
+    width: 100%;
+    height: 48px;
+    background: var(--lightSilver);
+    color: var(--darkcharcoal);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+    background: var(--Silvergray);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    height: 40px;
+    padding: 0 14px;
+    background: var(--darkcharcoal);
+    color: var(--purewhite);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-secondary:active {
+    background: var(--black);
+}
+
+.btn-icon-danger {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--Silvergray);
+    cursor: pointer;
+}
+
+.btn-icon-danger:hover,
+.btn-icon-danger:active {
+    background: var(--darkcharcoal);
+    color: #fca5a5;
+}
+
+/* ---------- Results ---------- */
+
+.result-hero,
+.result-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--darkcharcoal);
+}
+
+.result-hero > span,
+.result-card > span {
+    font-size: 13px;
+    color: var(--Silvergray);
+}
+
+.result-hero strong {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.result-card strong {
+    font-size: clamp(14px, 4vw, 18px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.result-grid,
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.is-positive {
+    color: #4ade80;
+}
+
+.is-negative {
+    color: #fca5a5;
+}
+
+.change-note {
+    font-size: 12px;
+    color: var(--Silvergray);
+}
+
+.change-note.change-up {
+    color: #4ade80;
+}
+
+.change-note.change-down {
+    color: #fca5a5;
+}
+
+/* ---------- Period switch (Daily / Weekly / Monthly) ---------- */
+
+.segmented {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--darkcharcoal);
+}
+
+.segmented button {
+    height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--lightSilver);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.segmented button[aria-pressed="true"] {
+    background: var(--charcoalgray);
+    color: var(--purewhite);
+    font-weight: 600;
+}
+
+/* ---------- Bar chart ---------- */
+
+.bars {
+    --track: clamp(120px, 30vw, 200px);
+    display: flex;
+    gap: 8px;
+}
+
+.bar-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.bar-track {
+    position: relative;
+    width: 100%;
+    height: var(--track);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0;
+    border-radius: 6px 6px 0 0;
+    background: var(--Silvergray);
+    transition: height 0.4s ease-in-out;
+}
+
+.bar.current {
+    background: var(--lightSilver);
+}
+
+.bar-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(10px, 2.8vw, 12px);
+    color: var(--Silvergray);
+}
+
+/* ---------- Lists (products and recent sales) ---------- */
+
+.item-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--darkcharcoal);
+}
+
+.item-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--charcoalgray);
+    color: var(--lightSilver);
+}
+
+.item-body {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-name {
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 12px;
+    color: var(--lightSilver);
+}
+
+.item-meta strong {
+    font-weight: 600;
+    color: var(--purewhite);
+}
+
+.item-meta .good {
+    color: #4ade80;
+    font-weight: 600;
+}
+
+.item-meta .bad {
+    color: #fca5a5;
+    font-weight: 600;
+}
+
+/* ---------- Search ---------- */
+
+.search {
+    position: relative;
+}
+
+.search .icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--Silvergray);
+    pointer-events: none;
+}
+
+.search .input {
+    padding-left: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bar,
+    .input,
+    .btn-primary,
+    .btn-secondary {
+        transition: none;
+    }
+}

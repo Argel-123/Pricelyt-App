@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="utf-8">
+       
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=overlays-content">
+        <meta name="color-scheme" content="light dark">
+        <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+        <link rel="stylesheet" href="css/login.css">
+    <title>Pricelyt | Login Page</title>
+</head>
+<body>
+    <div class="container">
+        <div class="sidecontainer">
+            <!-- <img src="img/logo.png" alt=""> -->
+            <div class="welcome">Welcome <br>Back,</div>
+
+
+            <div class="Title">
+                <div class="logotitle">
+                    <div class="LogoImg">
+                        <img src="img/P.png" alt="">
+                    </div>
+                    Pricelyt
+                </div>
+                Enter your business details and start<br>
+                your profit journey
+            </div>
+
+
+        </div>
+
+        <div class="rightside">
+            <form id="form-login">
+                <div class="formtitle">
+                    Login <br>
+                    <p>Calculate your profit through your Business products</p>
+                </div>
+            <div class="title">
+                <button type="button" id="googleSignIn">
+                    <div class="log">
+                    <img src="img/Googelog.png" alt="">
+                </div>
+                Sign in with Google
+                </button>
+            </div>
+            <div class="lines">
+                <div class="line"></div>
+                <div class="linetext">or Sign in with Email</div>
+                <div class="line"></div>
+            </div>
+            <div class="inputs">
+                <div class="input-box">
+                    <p>Email</p>
+                    <input type="text" id="email" placeholder="Sample@gmail.com">
+                </div>
+                
+                <div class="input-box">
+                    <p class="pass">Password</p>
+                    <input type="password" id="password" placeholder="••••••••" maxlength="8">
+                    <div class="icons" id="toggle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon">
+            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-off-icon hidden">
+            <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/>
+            <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
+            <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
+            <path d="m2 2 20 20"/>
+        </svg>
+    </div>
+                </div>
+                <div class="forgot">
+                    <a href="#">Forgot Password?</a>
+                </div>
+            </div>
+            <div class="button">
+                <button type="submit">Log in</button>
+            </div>
+            <p class="register">Not Registered yet? <a href="register.html">Create account</a></p>
+        </form>
+        </div>
+       </div>
+</body>
+<script src="js/google-auth.js"></script>
+<script src="js/login.js"></script>
+<script src="cordova.js"></script>
+</html>
